@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Василенко Степан — Портфолио</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 75px; }
+        body { font-family: Arial, sans-serif; color: #222; line-height: 1.6; background: #fff; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1170px; width: 100%; margin: 0 auto; padding: 0 25px; }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 75px;
+            padding: 0 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: #191919;
+            color: white;
+            border-bottom: 1px solid #444;
+            z-index: 100;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .header.scrolled { background: white; color: #222; border-color: #eee; }
+        .logo { font-size: 23px; font-weight: bold; letter-spacing: 1px; }
+        .nav { display: flex; gap: 25px; }
+        .nav a { font-size: 13px; font-weight: bold; text-transform: uppercase; }
+        .nav a:hover, .read-more:hover { color: #b66c00; }
+        .header:not(.scrolled) .nav a:hover { color: #f5a623; }
+        .menu-btn {
+            display: none;
+            padding: 10px 15px;
+            background: none;
+            border: 1px solid currentColor;
+            color: inherit;
+            cursor: pointer;
+        }
+        /* Каждый раздел занимает не меньше одного экрана */
+        section {
+            min-height: 100vh;
+            padding: 110px 0 85px;
+            display: flex;
+            align-items: center;
+        }
+        .hero { background: #191919; color: white; text-align: center; }
+        .hero-subtitle { font-size: 25px; margin-bottom: 12px; color: #f5a623; }
+        .hero-title { font-size: 68px; line-height: 1.15; margin-bottom: 22px; }
+        .hero-text { max-width: 680px; margin: 0 auto 32px; color: #ddd; font-size: 18px; }
+        .btn {
+            padding: 15px 28px;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            background: #222;
+            color: white;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .btn-white { background: white; color: #222; }
+        .btn:hover { background: #f5a623; color: #222; }
+        .section-header { max-width: 680px; margin: 0 auto 45px; text-align: center; }
+        .section-title { font-size: 32px; text-transform: uppercase; margin-bottom: 14px; letter-spacing: 1px; }
+        .section-subtitle { color: #666; }
+        .about-content { max-width: 1170px; }
+        .about { background: #191919; color: white; }
+        .about-layout { display: flex; align-items: center; justify-content: space-between; gap: 60px; width: 100%; }
+        .about-text { flex: 1; max-width: 700px; }
+        .about-text p { margin-bottom: 18px; color: #ddd; }
+        .about-info { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+        .about-info span { padding: 9px 16px; border: 1px solid #555; color: #eee; }
+        .about-photo-wrap { flex: 0 0 340px; }
+        .about-photo { display: block; width: 100%; max-height: 470px; object-fit: cover; object-position: center 35%; border: 1px solid #444; }
+        .services, .portfolio { background: #f5f5f5; }
+        .services-grid, .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card, .project-card { background: white; padding: 30px; border: 1px solid #e5e5e5; }
+        .service-number { color: #b66c00; font-size: 32px; font-weight: bold; margin-bottom: 20px; }
+        .service-card h3, .project-card h3 { font-size: 19px; margin-bottom: 12px; }
+        .service-card p, .project-card p { color: #666; font-size: 15px; margin-bottom: 16px; }
+        .service-card p:last-child { margin-bottom: 0; }
+        .skills, .contact { background: #191919; color: white; }
+        .skills .section-subtitle, .contact .section-subtitle { color: #bbb; }
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .skills-group { border: 1px solid #444; padding: 30px; }
+        .skills-group h3 { font-size: 20px; margin-bottom: 20px; }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; }
+        .skills-list li { border: 1px solid #666; padding: 9px 16px; font-size: 15px; }
+        .skills-list li:hover { border-color: #f5a623; color: #f5a623; }
+        .project-card { display: flex; flex-direction: column; padding: 20px; }
+        .project-image-link { display: block; height: 190px; margin-bottom: 22px; overflow: hidden; background: #fff; }
+        .project-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .project-image-link:hover .project-image { transform: scale(1.04); }
+        .project-links { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 18px; }
+        .read-more { font-size: 13px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #b66c00; padding-bottom: 3px; }
+        .portfolio-bottom { text-align: center; margin-top: 35px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .contact-card { padding: 24px; border: 1px solid #444; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+        .contact-card strong { color: #f5a623; }
+        .contact-card:hover { border-color: #f5a623; }
+        .footer { padding: 25px 0; background: #111; color: #aaa; font-size: 14px; }
+        .footer-bottom { display: flex; justify-content: center; align-items: center; gap: 20px; }
+        /* Адаптация для планшетов */
+        @media (max-width: 992px) {
+            .header { padding: 0 25px; }
+            .menu-btn { display: block; }
+            .nav {
+                display: flex;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #222;
+                color: white;
+                padding: 22px 25px;
+                flex-direction: column;
+                gap: 18px;
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+                transform: translateY(-12px);
+                transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+            }
+            .nav.active {
+                opacity: 1;
+                visibility: visible;
+                pointer-events: auto;
+                transform: translateY(0);
+                transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+            }
+            .services-grid, .portfolio-grid, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-title { font-size: 54px; }
+            .about-layout { gap: 35px; }
+            .about-photo-wrap { flex-basis: 300px; }
+        }
+        /* Адаптация для смартфонов */
+        @media (max-width: 768px) {
+            .container { padding: 0 20px; }
+            section { padding: 100px 0 60px; }
+            .hero-title { font-size: 40px; }
+            .hero-subtitle { font-size: 20px; }
+            .hero-text { font-size: 16px; }
+            .section-title { font-size: 27px; }
+            .services-grid, .skills-grid, .portfolio-grid, .contact-grid { grid-template-columns: 1fr; gap: 20px; }
+            .about-layout { flex-direction: column; align-items: stretch; gap: 30px; }
+            .about-photo-wrap { width: min(100%, 300px); flex-basis: auto; margin: 0 auto; }
+            .about-photo { max-height: 400px; }
+            .service-card, .skills-group { padding: 24px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="main-header">
+        <a href="#home" class="logo">Vasilenko</a>
+        <nav class="nav" id="nav">
+            <a href="#home">Главная</a>
+            <a href="#about">Обо мне</a>
+            <a href="#services">Услуги</a>
+            <a href="#skills">СТЕК</a>
+            <a href="#portfolio">Портфолио</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+        <button class="menu-btn" id="menu-btn" type="button" aria-controls="nav" aria-expanded="false">МЕНЮ ☰</button>
+    </header>
+    <main>
+        <!-- 1. Главный экран -->
+        <section id="home" class="hero">
+            <div class="container">
+                <p class="hero-subtitle">Веб-разработчик</p>
+                <h1 class="hero-title">Василенко Степан</h1>
+                <p class="hero-text">Я создаю современные лендинги для любых задач и тем: от структуры и дизайна до адаптивной вёрстки и публикации сайта.</p>
+                <a href="#portfolio" class="btn btn-white">Мои проекты</a>
+            </div>
+        </section>
+        <!-- 2. Обо мне -->
+        <section id="about" class="about">
+            <div class="container about-content">
+                <div class="about-layout">
+                    <div class="about-text">
+                        <h2 class="section-title">Обо мне</h2>
+                        <p>Привет! Меня зовут Степан. Я веб-разработчик из Подольска. Мне 17 лет.</p>
+                        <p>Разрабатываю сайты, работаю с дизайном и адаптивной вёрсткой.</p>
+                        <p>Изучаю новые технологии и применяю их в своих учебных и личных проектах.</p>
+                        <div class="about-info"><span>Подольск, Россия</span><span>Веб-разработка</span></div>
+                    </div>
+                    <div class="about-photo-wrap">
+                        <img class="about-photo" src="images/about-stepan.webp" alt="Степан Василенко" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 3. Услуги -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header"><h2 class="section-title">Что и как я делаю</h2><p class="section-subtitle">Основные этапы создания сайта.</p></div>
+                <div class="services-grid">
+                    <article class="service-card"><div class="service-number">1</div><h3>Структура и дизайн</h3><p>Продумываю расположение блоков и создаю макет сайта в Figma. Работаю также с Tilda.</p></article>
+                    <article class="service-card"><div class="service-number">2</div><h3>Адаптивная вёрстка</h3><p>Создаю лендинги на HTML и CSS, адаптирую страницы для компьютеров, планшетов и смартфонов.</p></article>
+                    <article class="service-card"><div class="service-number">3</div><h3>Публикация сайта</h3><p>Помогаю разместить сайт на хостинге, подключить домен, работаю с GitHub Pages и Vercel.</p></article>
+                </div>
+            </div>
+        </section>
+        <!-- 4. СТЕК -->
+        <section id="skills" class="skills">
+            <div class="container">
+                <div class="section-header"><h2 class="section-title">Мой стек</h2><p class="section-subtitle">Языки программирования, технологии и инструменты, с которыми я работаю.</p></div>
+                <div class="skills-grid">
+                    <div class="skills-group">
+                        <h3>Языки и веб-технологии</h3>
+                        <ul class="skills-list"><li>HTML</li><li>CSS</li><li>C#</li><li>Flexbox</li><li>CSS Grid</li><li>@media</li></ul>
+                    </div>
+                    <div class="skills-group">
+                        <h3>Инструменты</h3>
+                        <ul class="skills-list"><li>Figma</li><li>Tilda</li><li>GitHub</li><li>GitHub Pages</li><li>Vercel</li></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 5. Портфолио -->
+        <section id="portfolio" class="portfolio">
+            <div class="container">
+                <div class="section-header"><h2 class="section-title">Портфолио</h2><p class="section-subtitle">Несколько моих проектов, опубликованных на GitHub Pages.</p></div>
+                <div class="portfolio-grid">
+                    <article class="project-card">
+                        <a class="project-image-link" href="https://tw1sty4.github.io/animated-car-html-css/" target="_blank" rel="noopener noreferrer" aria-label="Открыть проект «Анимированная машина»">
+                            <img class="project-image" src="images/project-car.webp" alt="Анимированная красная машина на белом фоне" loading="lazy">
+                        </a>
+                        <h3>Анимированная машина</h3>
+                        <p>Небольшой проект на HTML и CSS с анимацией автомобиля.</p>
+                    </article>
+                    <article class="project-card">
+                        <a class="project-image-link" href="https://tw1sty4.github.io/test-site-tg-tw1sty1337/" target="_blank" rel="noopener noreferrer" aria-label="Открыть проект «Адаптивный сайт»">
+                            <img class="project-image" src="images/project-responsive.webp" alt="Скриншот адаптивного сайта с синим фоном и карточками" loading="lazy">
+                        </a>
+                        <h3>Адаптивный сайт</h3>
+                        <p>Учебная работа с Flexbox, CSS Grid и медиа-запросами.</p>
+                    </article>
+                    <article class="project-card">
+                        <a class="project-image-link" href="https://tw1sty4.github.io/trip-site/" target="_blank" rel="noopener noreferrer" aria-label="Открыть проект «Сайт путешествий»">
+                            <img class="project-image" src="images/project-travel.webp" alt="Скриншот сайта о путешествиях с морским пейзажем" loading="lazy">
+                        </a>
+                        <h3>Сайт путешествий</h3>
+                        <p>Учебный проект по HTML и CSS с адаптивной вёрсткой страницы.</p>
+                    </article>
+                </div>
+                <div class="portfolio-bottom"><a href="https://github.com/tw1sty4" class="btn" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+            </div>
+        </section>
+        <!-- 6. Контакты -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-header"><h2 class="section-title">Контакты</h2><p class="section-subtitle">Связаться со мной или посмотреть другие мои работы.</p></div>
+                <div class="contact-grid">
+                    <a class="contact-card" href="https://t.me/vasilenkoweb" target="_blank" rel="noopener noreferrer"><strong>Telegram</strong><span>@vasilenkoweb</span></a>
+                    <a class="contact-card" href="https://vk.com/vasilenkostepan" target="_blank" rel="noopener noreferrer"><strong>VK</strong><span>vasilenkostepan</span></a>
+                    <a class="contact-card" href="https://www.instagram.com/svasilenko4/" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong><span>@svasilenko4</span></a>
+                    <a class="contact-card" href="https://github.com/tw1sty4" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>tw1sty4</span></a>
+                    <a class="contact-card" href="mailto:vasilenkost4@gmail.com"><strong>Gmail</strong><span>vasilenkost4@gmail.com</span></a>
+                    <a class="contact-card" href="tel:+79629104920"><strong>Телефон</strong><span>+7 962 910-49-20</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Василенко Степан</p>
+        </div>
+    </footer>
+    <script>
+        var header = document.getElementById('main-header');
+
+        function updateHeader() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', updateHeader);
+        updateHeader();
+
+        var menuBtn = document.getElementById('menu-btn');
+        var nav = document.getElementById('nav');
+
+        menuBtn.addEventListener('click', function() {
+            nav.classList.toggle('active');
+            menuBtn.setAttribute('aria-expanded', nav.classList.contains('active'));
+        });
+
+        var navLinks = nav.querySelectorAll('a');
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                nav.classList.remove('active');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
+</body>
+</html>
